@@ -9,7 +9,7 @@
 <script src=".world-land.js"></script>
 <script src=".scrollLibs.js"></script>
 
-<div id="map5" style="height: 500px;"></div>
+<div id="map4" style="height: 500px;"></div>
 <script>
  {
     if (!window.maps) window.maps = {}
@@ -17,13 +17,13 @@
       if (!navigator.geolocation) return
       navigator.geolocation.getCurrentPosition((position) => {
           const { latitude, longitude } = position.coords
-          window.maps.map5.setView([latitude, longitude])
+          window.maps.map4.setView([latitude, longitude])
           L.circleMarker([latitude, longitude], {
               fillOpacity: 0.8,
               radius: 20,
               weight: 4
           })
-          .addTo(window.maps.map5)
+          .addTo(window.maps.map4)
       }, () => {})
     }
   const lat = 37.8
@@ -35,8 +35,8 @@
   const hover = '<b>{title}</b><br>{description}'
   const template = {}
   const points = []
-  window.maps.map5 = L.map("map5", { worldCopyJump: true, minZoom: 2 }).setView([lat, long], zoomLevel)
-  const map = window.maps.map5
+  window.maps.map4 = L.map("map4", { worldCopyJump: true, minZoom: 2 }).setView([lat, long], zoomLevel)
+  const map = window.maps.map4
   if (!window.__basemapPmtiles) {
     const b64 = window.__BASEMAP_PMTILES_B64
     const bin = atob(b64)
