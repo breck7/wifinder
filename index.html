@@ -31,7 +31,7 @@ a {
 color: rgba(59,86,93,0.8);
 }</style>
 <div class="scrollSection"><h1 id="particle21" class="printTitleParser"><a href="index.html">WiFinder</a></h1>
-<div class="scrollSection"><h2 id="particle23" class="scrollParagraph"><a href="test.html">Test</a> &nbsp;&nbsp; <a href="table.html">Table</a> &nbsp;&nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp;&nbsp; <a href="about.html">About</a> &nbsp;&nbsp; <a href="https://github.com/breck7/wifinder/blob/main/data.scroll">Edit</a> &nbsp;&nbsp; <a href="download.html">Data</a></h2>
+<div class="scrollSection"><h2 id="particle23" class="scrollParagraph"><a href="test.html">Test</a> &nbsp;&nbsp; <a href="table.html">Table</a> &nbsp;&nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp;&nbsp; <a href="about.html">About</a> &nbsp;&nbsp; <a href="https://github.com/breck7/wifinder/blob/main/data.scroll">Edit</a></h2>
 </div>
 </div>
 <link rel="stylesheet" href=".leaflet.css">
@@ -42,7 +42,7 @@ color: rgba(59,86,93,0.8);
 <script src=".world-land.js"></script>
 <script src=".scrollLibs.js"></script>
 
-<div id="map5" style="height: 100%; position: fixed; z-index: -1; left: 0; top: 0; width: 100%;"></div>
+<div id="map4" style="height: 100%; position: fixed; z-index: -1; left: 0; top: 0; width: 100%;"></div>
 <script>
  {
     if (!window.maps) window.maps = {}
@@ -50,13 +50,13 @@ color: rgba(59,86,93,0.8);
       if (!navigator.geolocation) return
       navigator.geolocation.getCurrentPosition((position) => {
           const { latitude, longitude } = position.coords
-          window.maps.map5.setView([latitude, longitude])
+          window.maps.map4.setView([latitude, longitude])
           L.circleMarker([latitude, longitude], {
               fillOpacity: 0.8,
               radius: 20,
               weight: 4
           })
-          .addTo(window.maps.map5)
+          .addTo(window.maps.map4)
       }, () => {})
     }
   const lat = 37.77629573892393
@@ -1917,8 +1917,8 @@ color: rgba(59,86,93,0.8);
     "fillOpacity": 0.3
   }
 ]
-  window.maps.map5 = L.map("map5", { worldCopyJump: true, minZoom: 2 }).setView([lat, long], zoomLevel)
-  const map = window.maps.map5
+  window.maps.map4 = L.map("map4", { worldCopyJump: true, minZoom: 2 }).setView([lat, long], zoomLevel)
+  const map = window.maps.map4
   if (!window.__basemapPmtiles) {
     const b64 = window.__BASEMAP_PMTILES_B64
     const bin = atob(b64)
